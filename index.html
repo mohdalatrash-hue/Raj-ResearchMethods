@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NUTR-612 · Research Methodology — Study Hub</title>
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#0b554f; --teal-l:#5eead4;
+    --ink:#0f1f1d; --muted:#5b6b68; --line:#dfe7e5; --card:#fff;
+    --ar-bg:#eef5fb; --ar-line:#bcd6ef; --ar-ink:#1d4e7a;
+    --shadow:0 10px 30px rgba(15,118,110,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(1100px 460px at 50% -120px,#d4ece7,#eef5f3 60%);color:var(--ink);
+    line-height:1.6;padding:max(26px,env(safe-area-inset-top)) 16px calc(50px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+  .wrap{max-width:760px;margin:0 auto}
+  .hero{text-align:center;margin-bottom:18px}
+  .logo{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,var(--teal),var(--teal-l));
+    display:inline-flex;align-items:center;justify-content:center;font-size:30px;box-shadow:var(--shadow);margin-bottom:12px}
+  h1{font-size:27px;margin:.1em 0 .12em}
+  .prog{font-size:15px;color:var(--teal-d);font-weight:600}
+  .sub{color:var(--muted);font-size:15px;margin:6px auto 0;max-width:560px}
+  .ar{direction:rtl;text-align:right}
+  .about{background:var(--ar-bg);border:1px solid var(--ar-line);color:var(--ar-ink);border-radius:14px;
+    padding:13px 16px;font-size:14.5px;margin:14px 0 18px;direction:rtl;text-align:right}
+  .about b{font-weight:700}
+  .visits{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 20px}
+  .vchip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:13.5px;color:var(--teal-d);font-weight:700;box-shadow:var(--shadow)}
+  .vchip span{color:var(--ink)}
+  .cards{display:grid;gap:14px}
+  .c{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:20px;text-decoration:none;color:inherit;transition:.16s}
+  .c:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,118,110,.18);border-color:var(--teal-l)}
+  .c .ico{font-size:30px;line-height:1;flex:0 0 auto}
+  .c h2{font-size:18px;margin:0 0 3px}
+  .c p{margin:0;color:var(--muted);font-size:14.5px}
+  .c .pAr{direction:rtl;text-align:right;color:var(--ar-ink);font-size:13.5px;margin-top:7px;
+    background:var(--ar-bg);border:1px solid var(--ar-line);border-radius:10px;padding:8px 11px}
+  .c .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--teal-d);background:#eef5f3;padding:4px 10px;border-radius:99px}
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+  @media(max-width:560px){ h1{font-size:23px} .c{padding:16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">🥗</div>
+    <h1>Research Methodology</h1>
+    <div class="prog">MSc Clinical Nutrition · Alrajhi University · NUTR-612</div>
+    <p class="sub">Your study hub: revise from the lecture notes, then practise with the mock final exam and topic question sets.</p>
+  </div>
+
+  <div class="about">
+    <b>عن الموقع:</b> هذه منصّة مراجعة لمقرر «مناهج البحث» لطلبة ماجستير التغذية السريرية. تتكوّن من ثلاثة أقسام —
+    <b>نموذج الاختبار النهائي</b> (٣٤ سؤالاً بالترتيب الأصلي)، و<b>أسئلة التدريب</b> (٧٠ سؤالاً موزّعة على كل المواضيع)،
+    و<b>الملخصات الدراسية</b> (شرح كل وحدة من المحاضرات). كل سؤال مزوّد بشرح بالعربية لما هو المطلوب، وترجمة للكلمات الصعبة،
+    وتغذية راجعة كاملة بالعربية والإنجليزية عند الخطأ. اكتب اسمك قبل أي اختبار ليُحفظ تقدّمك.
+  </div>
+
+  <div class="visits">
+    <div class="vchip">👥 Total visits · إجمالي الزيارات: <span id="vTotal">…</span></div>
+    <div class="vchip">📱 Your visits here · زياراتك: <span id="vDevice">…</span></div>
+  </div>
+
+  <div class="cards">
+    <a class="c" href="quiz.html">
+      <span class="ico">📋</span>
+      <span>
+        <h2>Mock Final Exam</h2>
+        <p>The full rehearsal exam — 34 questions in the original order, with instant feedback and the correct answer explained.</p>
+        <span class="pAr"><b>نموذج الاختبار النهائي:</b> الاختبار التجريبي كاملاً، ٣٤ سؤالاً بالترتيب نفسه. تصحيح فوري وشرح للإجابة الصحيحة عند كل سؤال.</span>
+        <span class="tag">34 questions · exam order</span>
+      </span>
+    </a>
+    <a class="c" href="quiz.html">
+      <span class="ico">🎲</span>
+      <span>
+        <h2>Practice Questions</h2>
+        <p>70 extra exam-style questions across all 12 topics. Practise by topic or take a random 25-question set. Every question gives full feedback.</p>
+        <span class="pAr"><b>أسئلة التدريب:</b> ٧٠ سؤالاً إضافياً على نمط الاختبار في كل المواضيع. تدرّب حسب الموضوع أو اختر مجموعة عشوائية من ٢٥ سؤالاً، مع تغذية راجعة كاملة.</span>
+        <span class="tag">70 questions · by topic or random</span>
+      </span>
+    </a>
+    <a class="c" href="notes.html">
+      <span class="ico">📖</span>
+      <span>
+        <h2>Study Notes</h2>
+        <p>Searchable summaries of every lecture module, with key-takeaway boxes. Each practice question links back to its topic here.</p>
+        <span class="pAr"><b>الملخصات الدراسية:</b> ملخصات قابلة للبحث لكل وحدة، مع صناديق «أهم النقاط». تحت كل عنوان شرح بالعربية، وكل سؤال خاطئ يرشدك إلى موضوعه هنا.</span>
+        <span class="tag">12 modules · searchable</span>
+      </span>
+    </a>
+  </div>
+
+  <p class="foot">Tap 🟡 on any question for an Arabic hint of the hard words · في كل سؤال شرح بالعربية وترجمة للكلمات الصعبة.<br>Your name &amp; progress are saved on your own device · يُحفظ اسمك وتقدّمك على جهازك.</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- device visit count (always works) ----
+  var DKEY="nutr612_device_visits";
+  var dv=0; try{ dv=parseInt(localStorage.getItem(DKEY)||"0",10)+1; localStorage.setItem(DKEY,String(dv)); }catch(e){ dv=1; }
+  document.getElementById("vDevice").textContent=dv;
+
+  // ---- global visit count via free counter service (no signup), with fallback ----
+  var elTotal=document.getElementById("vTotal");
+  var URL="https://api.counterapi.dev/v1/nutr612-alrajhi/site-visits/up";
+  var done=false;
+  function fallback(){ if(done) return; done=true; elTotal.textContent="—"; elTotal.title="Global counter unavailable; showing dashes."; }
+  var timer=setTimeout(fallback,4000);
+  try{
+    fetch(URL,{cache:"no-store"})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(done) return; done=true; clearTimeout(timer);
+        var n=(d&&(d.count!=null?d.count:(d.value!=null?d.value:null)));
+        elTotal.textContent=(n!=null)?n:"—";
+      })
+      .catch(fallback);
+  }catch(e){ fallback(); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NUTR-612 · Study Notes</title>
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#0b554f; --teal-l:#5eead4;
+    --bg:#f1f5f4; --card:#fff; --ink:#0f1f1d; --muted:#5b6b68; --line:#dfe7e5;
+    --amber-bg:#fff8e6; --amber-line:#f0d48a; --amber:#8a5a00;
+    --shadow:0 6px 22px rgba(15,118,110,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:linear-gradient(180deg,#e9f3f1,#f1f5f4 240px);color:var(--ink);line-height:1.6;
+    padding:max(14px,env(safe-area-inset-top)) 14px calc(50px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+  .wrap{max-width:820px;margin:0 auto}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .home{font-size:14px;text-decoration:none;color:var(--teal);font-weight:600}
+  .brand{font-size:13px;color:var(--muted);margin-inline-start:auto}
+  h1{font-size:25px;margin:.1em 0 .1em}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 16px}
+  .searchbar{position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(180deg,#eaf3f1 70%,rgba(234,243,241,0))}
+  #search{width:100%;font-size:16px;padding:13px 15px;border:1.5px solid var(--line);border-radius:13px;background:#fff}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+  .toc a{font-size:13px;text-decoration:none;background:#eef5f3;color:var(--teal-d);padding:6px 11px;border-radius:99px}
+  .toc a:hover{background:var(--teal-l)}
+  .mod{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;scroll-margin-top:70px}
+  .mod>summary{list-style:none;cursor:pointer;padding:16px 18px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .mod>summary::-webkit-details-marker{display:none}
+  .mod>summary .chev{margin-inline-start:auto;color:var(--muted);transition:.2s;font-size:14px}
+  .mod[open]>summary .chev{transform:rotate(90deg)}
+  .mod .body{padding:0 18px 18px}
+  .ovar{direction:rtl;text-align:right;background:#eef5fb;border:1px solid #bcd6ef;color:#1d4e7a;
+    border-radius:11px;padding:10px 13px;font-size:14.5px;margin:0 0 4px}
+  .ovar .lab{display:block;font-size:11px;font-weight:700;color:#3a6ea5;margin-bottom:2px}
+  .intro-ar{direction:rtl;text-align:right;background:#eef5fb;border:1px solid #bcd6ef;color:#1d4e7a;border-radius:12px;padding:11px 14px;font-size:14.5px;margin:0 0 14px}
+  .sec h3{font-size:15px;color:var(--teal-d);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.03em}
+  .sec ul{margin:0;padding-inline-start:20px}
+  .sec li{margin:5px 0;font-size:15.5px}
+  .tk{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:12px;padding:12px 15px;margin-top:14px}
+  .tk b{display:block;color:var(--amber);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+  .tk ul{margin:0;padding-inline-start:20px} .tk li{margin:4px 0;font-size:15px}
+  mark{background:#fde68a;padding:0 2px;border-radius:3px}
+  .empty{color:var(--muted);text-align:center;padding:30px}
+  .cta{display:inline-block;margin-top:6px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:12px}
+  @media(max-width:560px){ h1{font-size:21px} .mod>summary{font-size:16px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="index.html">← Home</a>
+    <span class="brand">NUTR-612 · Research Methodology</span>
+  </div>
+  <h1>📖 Study Notes</h1>
+  <p class="sub">Faithful summaries of the course lectures, by module. Use the search box to jump to any concept, then test yourself with the <a href="quiz.html">practice questions</a>.</p>
+  <div class="intro-ar"><b>ما هذه الصفحة؟</b> ملخصات لمحاضرات المقرر، مرتّبة حسب الوحدات. تحت عنوان كل وحدة يوجد شرح بالعربية لما تتناوله. استخدم خانة البحث للوصول لأي مفهوم، ثم اختبر نفسك في صفحة الأسئلة. كل سؤال خاطئ يرشدك إلى الموضوع هنا.</div>
+  <div class="searchbar"><input id="search" type="search" placeholder="🔍 Search the notes (e.g. cohort, Cronbach, prevalence, autonomy)…"></div>
+  <div class="toc" id="toc"></div>
+  <div id="modules"></div>
+  <div class="empty hide" id="empty">No matches. Try another word.</div>
+  <p style="text-align:center"><a class="cta" href="quiz.html">Ready? Start practising →</a></p>
+</div>
+
+<script src="nutr612.notes.js"></script>
+<script src="nutr612.ar.js"></script>
+<script>
+(function(){
+  "use strict";
+  var NOTES = (typeof window.NOTES!=="undefined")?window.NOTES:[];
+  var NAR = (typeof window.NOTES_AR!=="undefined")?window.NOTES_AR:{};
+  var modsEl=document.getElementById("modules"), tocEl=document.getElementById("toc"), emptyEl=document.getElementById("empty");
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  NOTES.forEach(function(m){
+    var a=document.createElement("a"); a.href="#"+m.id; a.textContent=m.title.replace(/^\d+\s·\s/,""); tocEl.appendChild(a);
+    var d=document.createElement("details"); d.className="mod"; d.id=m.id;
+    if(m.alias){ m.alias.forEach(function(al){ var sp=document.createElement("span"); sp.id=al; sp.style.position="absolute"; d.appendChild(sp); }); }
+    var html='<summary>'+esc(m.title)+'<span class="chev">▶</span></summary><div class="body">';
+    if(NAR[m.id]){ html+='<div class="ovar"><span class="lab">بالعربي · عن هذه الوحدة</span>'+esc(NAR[m.id])+'</div>'; }
+    (m.sections||[]).forEach(function(s){
+      html+='<div class="sec"><h3>'+esc(s.h)+'</h3><ul>';
+      s.points.forEach(function(p){ html+='<li>'+esc(p)+'</li>'; });
+      html+='</ul></div>';
+    });
+    if(m.takeaways&&m.takeaways.length){
+      html+='<div class="tk"><b>★ Key takeaways</b><ul>';
+      m.takeaways.forEach(function(t){ html+='<li>'+esc(t)+'</li>'; });
+      html+='</ul></div>';
+    }
+    html+='</div>';
+    d.innerHTML=html; modsEl.appendChild(d);
+  });
+
+  // open module if linked via hash (and resolve aliases)
+  function openFromHash(){
+    var h=location.hash.replace("#",""); if(!h) return;
+    var target=document.getElementById(h);
+    if(!target) return;
+    var mod=target.closest? (target.closest(".mod")||target):target;
+    if(mod.tagName!=="DETAILS"){ mod=target.classList&&target.classList.contains("mod")?target:document.getElementById(h); }
+    var det = (target.tagName==="DETAILS")?target:(target.closest?target.closest("details"):null);
+    if(det){ det.open=true; setTimeout(function(){det.scrollIntoView({behavior:"smooth",block:"start"});},60); }
+  }
+  window.addEventListener("hashchange",openFromHash);
+  openFromHash();
+
+  // search
+  var box=document.getElementById("search");
+  box.addEventListener("input",function(){
+    var q=box.value.trim().toLowerCase();
+    var any=false;
+    Array.prototype.forEach.call(document.querySelectorAll(".mod"),function(d){
+      var txt=d.textContent.toLowerCase();
+      var hit = !q || txt.indexOf(q)>=0;
+      d.style.display=hit?"":"none";
+      if(hit&&q){ d.open=true; any=true; }
+      if(hit&&!q){ d.open=false; any=true; }
+      // highlight
+      d.querySelectorAll("li").forEach(function(li){
+        var raw=li.getAttribute("data-raw")||li.textContent;
+        li.setAttribute("data-raw",raw);
+        if(q && raw.toLowerCase().indexOf(q)>=0){
+          var re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");
+          li.innerHTML=raw.replace(re,"<mark>$1</mark>");
+        } else { li.textContent=raw; }
+      });
+    });
+    emptyEl.classList.toggle("hide", any);
+  });
+
+  if(!NOTES.length){ modsEl.innerHTML='<p class="empty">⚠️ Notes file not found. Ensure nutr612.notes.js is in the same folder.</p>'; }
+})();
+</script>
+</body>
+</html>

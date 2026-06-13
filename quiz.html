@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NUTR-612 · Practice & Mock Exam</title>
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#0b554f; --teal-l:#5eead4;
+    --bg:#f1f5f4; --card:#ffffff; --ink:#0f1f1d; --muted:#5b6b68;
+    --line:#dfe7e5; --green:#16794f; --green-bg:#e7f6ee; --green-line:#9fd9bd;
+    --pink:#b4233b; --pink-bg:#fdecef; --pink-line:#f3b6c0;
+    --amber:#9a6700; --amber-bg:#fff6e0; --amber-line:#f0d48a;
+    --ar-bg:#eef5fb; --ar-line:#bcd6ef; --ar-ink:#1d4e7a;
+    --shadow:0 6px 22px rgba(15,118,110,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(180deg,#e9f3f1,#f1f5f4 240px);
+    color:var(--ink); line-height:1.55;
+    padding:max(14px,env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom));
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  a{color:var(--teal)}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .topbar .home{font-size:14px;text-decoration:none;color:var(--teal);font-weight:600}
+  .brand{font-size:13px;color:var(--muted);margin-inline-start:auto}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:22px}
+  h1{font-size:24px;margin:.1em 0 .15em}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 8px}
+  .arblock{direction:rtl;text-align:right;background:var(--ar-bg);border:1px solid var(--ar-line);color:var(--ar-ink);
+    border-radius:12px;padding:10px 13px;font-size:14.5px;margin:0 0 16px}
+  .arblock b{font-weight:700}
+  .namebox{background:#f6fbfa;border:1.5px solid var(--teal-l);border-radius:14px;padding:14px;margin-bottom:16px}
+  .namebox label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+  .namebox .ar{direction:rtl;text-align:right;color:var(--muted);font-size:13px;font-weight:400;margin-top:2px}
+  .namerow{display:flex;gap:10px;flex-wrap:wrap}
+  #nameInp{flex:1;min-width:200px;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:11px}
+  .who{font-size:14px;color:var(--teal-d);font-weight:700;margin-top:8px}
+  .modes{display:grid;gap:12px}
+  .mode{display:flex;gap:14px;align-items:flex-start;text-align:start;width:100%;
+    background:#fbfdfc;border:1.5px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:.15s}
+  .mode:hover{border-color:var(--teal-l);transform:translateY(-1px);box-shadow:var(--shadow)}
+  .mode .ico{font-size:26px;line-height:1}
+  .mode b{font-size:16px}
+  .mode small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+  .mode .ar{display:block;direction:rtl;text-align:right;color:var(--ar-ink);font-size:13px;margin-top:5px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  select,button{font-family:inherit;font-size:16px}
+  select{padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:#fff;min-width:230px;flex:1}
+  .btn{appearance:none;border:none;border-radius:12px;padding:13px 18px;font-weight:700;cursor:pointer;background:var(--teal);color:#fff;transition:.15s}
+  .btn:hover{background:var(--teal-d)}
+  .btn.ghost{background:#eef5f3;color:var(--teal-d)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .note{font-size:12.5px;color:var(--muted);margin-top:14px}
+  .mystats{background:#f4f9f8;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13.5px}
+  .mystats b{color:var(--teal-d)}
+
+  .pbar{height:9px;background:#e3ece9;border-radius:99px;overflow:hidden;margin:2px 0 4px}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--teal-l));transition:width .3s}
+  .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:12px}
+  .badge{display:inline-block;background:#eef5f3;color:var(--teal-d);font-size:12px;font-weight:700;
+    padding:4px 10px;border-radius:99px;margin-bottom:10px}
+  .q{font-size:18.5px;font-weight:650;margin:2px 0 8px}
+  .qnote{direction:rtl;text-align:right;background:var(--ar-bg);border:1px solid var(--ar-line);color:var(--ar-ink);
+    border-radius:11px;padding:9px 12px;font-size:14.5px;margin:0 0 12px}
+  .qnote .lab{display:block;font-size:11px;font-weight:700;color:#3a6ea5;margin-bottom:2px}
+  .hintbtn{background:none;border:1px dashed var(--amber-line);color:var(--amber);
+    font-size:13px;padding:5px 10px;border-radius:9px;cursor:pointer;margin-bottom:8px}
+  .hintbox{background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:11px;
+    padding:10px 12px;font-size:14px;margin-bottom:12px;display:none;direction:rtl;text-align:right;unicode-bidi:plaintext}
+  .hintbox.show{display:block}
+  .hintbox .lab{display:block;direction:ltr;text-align:left;font-size:11px;color:var(--amber);font-weight:700;margin-bottom:3px}
+  .opts{display:grid;gap:10px;margin-top:8px}
+  .opt{display:flex;gap:11px;align-items:flex-start;text-align:start;width:100%;background:#fff;
+    border:1.5px solid var(--line);border-radius:13px;padding:13px 14px;cursor:pointer;font-size:16px;transition:.12s}
+  .opt:hover{border-color:var(--teal-l)}
+  .opt .k{font-weight:800;color:var(--teal-d);min-width:18px}
+  .opt.correct{background:var(--green-bg);border-color:var(--green-line)}
+  .opt.wrong{background:var(--pink-bg);border-color:var(--pink-line)}
+  .opt[disabled]{cursor:default}
+  .tf{display:flex;gap:12px}
+  .tf .opt{justify-content:center;font-weight:700}
+  .fillrow{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .fillrow input{flex:1;min-width:180px;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px}
+  .fb{margin-top:14px;border-radius:13px;padding:13px 15px;font-size:15px;display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--green-bg);border:1px solid var(--green-line)}
+  .fb.no{background:var(--pink-bg);border:1px solid var(--pink-line)}
+  .fb .ttl{font-weight:800;margin-bottom:4px}
+  .fb .arfb{direction:rtl;text-align:right;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(0,0,0,.15);font-size:14.5px}
+  .fb .arfb .lab{font-size:11px;font-weight:700;opacity:.8}
+  .fb .rev{display:inline-block;margin-top:9px;font-size:13.5px;font-weight:700;text-decoration:none}
+  .nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .nav .count{margin-inline-start:auto;font-size:13px;color:var(--muted)}
+  .shake{animation:sh .4s}
+  @keyframes sh{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+  .score{font-size:46px;font-weight:800;color:var(--teal);text-align:center;margin:6px 0 0}
+  .scoresub{text-align:center;color:var(--muted);margin-bottom:6px}
+  .scoresubar{text-align:center;color:var(--ar-ink);direction:rtl;font-size:14px;margin-bottom:16px}
+  .bd{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+  .bd .h{background:#f4f9f8;padding:10px 14px;font-weight:700;font-size:14px}
+  .bd .r{display:flex;justify-content:space-between;padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+  .bd .r span:last-child{font-weight:700}
+  .hide{display:none}
+  @media(max-width:560px){ .card{padding:17px} h1{font-size:21px} .q{font-size:17px} select{min-width:0} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="home" href="index.html">🏠 Main Menu · القائمة الرئيسية</a>
+    <span class="brand">NUTR-612 · Research Methodology</span>
+  </div>
+
+  <!-- START -->
+  <section id="start" class="card">
+    <h1>Practice &amp; Mock Exam</h1>
+    <p class="sub">Master of Science in Clinical Nutrition · Alrajhi University.</p>
+    <div class="arblock">
+      <b>ما هذه الصفحة؟</b> صفحة التدريب والاختبار. اكتب اسمك أولاً ليُحفظ تقدّمك، ثم اختر:
+      «نموذج الاختبار النهائي» (٣٤ سؤالاً بالترتيب)، أو «مجموعة تدريب عشوائية»، أو «التدريب حسب الموضوع».
+      في كل سؤال يوجد شرح بالعربية لما هو المطلوب، وزر 🟡 لترجمة الكلمات الصعبة، وتغذية راجعة كاملة عند الخطأ.
+    </div>
+
+    <div class="namebox">
+      <label>Your name · اسمك
+        <span class="ar">اكتب اسمك قبل البدء؛ يُحفظ تقدّمك على هذا الجهاز.</span>
+      </label>
+      <div class="namerow">
+        <input id="nameInp" type="text" placeholder="e.g. Sara Ahmed / سارة أحمد" autocomplete="name">
+        <button class="btn" id="saveName">Save · حفظ</button>
+      </div>
+      <div class="who hide" id="who"></div>
+    </div>
+
+    <div class="modes">
+      <button class="mode" data-mode="exam">
+        <span class="ico">📋</span>
+        <span><b>Mock Final Exam</b>
+          <small>The full rehearsal exam — 34 questions, in the original order.</small>
+          <span class="ar">نموذج الاختبار النهائي كاملاً — ٣٤ سؤالاً بالترتيب الأصلي، تماماً كالاختبار الحقيقي.</span>
+        </span>
+      </button>
+      <button class="mode" data-mode="random">
+        <span class="ico">🎲</span>
+        <span><b>Random Practice Set</b>
+          <small>A fresh shuffled set of 25 practice questions from all topics.</small>
+          <span class="ar">مجموعة تدريب عشوائية: ٢٥ سؤالاً مخلوطاً من جميع المواضيع.</span>
+        </span>
+      </button>
+    </div>
+    <div class="row">
+      <select id="topicSel"><option value="">📚 Practice by topic · التدريب حسب الموضوع…</option></select>
+      <button class="btn" id="topicGo">Start · ابدأ</button>
+    </div>
+    <div class="mystats hide" id="myStats"></div>
+    <p class="note" id="startNote"></p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hide">
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <div class="meta"><span id="modeLbl"></span><span id="liveScore"></span></div>
+    <span class="badge" id="topicBadge"></span>
+    <div class="q" id="qText"></div>
+    <div class="qnote" id="qNote"><span class="lab">بالعربي · ما المطلوب</span><span id="qNoteTxt"></span></div>
+    <button class="hintbtn" id="hintBtn">🟡 ترجمة الكلمات الصعبة · word hints</button>
+    <div class="hintbox" id="hintBox"><span class="lab">Key words · الكلمات المفتاحية</span><span id="hintTxt"></span></div>
+    <div id="answerArea"></div>
+    <div class="fb" id="fb"></div>
+    <div class="nav">
+      <button class="btn ghost" id="menuBtn">🏠 Main Menu · القائمة</button>
+      <button class="btn" id="nextBtn" disabled>Check / Next →</button>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="results" class="card hide">
+    <h1>Your result · نتيجتك</h1>
+    <div class="score" id="finalScore">0%</div>
+    <div class="scoresub" id="finalSub"></div>
+    <div class="scoresubar" id="finalSubAr"></div>
+    <div class="bd" id="breakdown"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn" id="againBtn">Try again · أعِد المحاولة</button>
+      <button class="btn ghost" id="menuBtn2">🏠 Main Menu · القائمة</button>
+      <a class="btn ghost" href="notes.html">📖 Study notes · الملخصات</a>
+      <button class="btn ghost" id="clearBtn">Clear my report</button>
+    </div>
+    <p class="note" id="reportNote"></p>
+  </section>
+</div>
+
+<script src="nutr612.questions.js"></script>
+<script src="nutr612.ar.js"></script>
+<script>
+(function(){
+  "use strict";
+  var REPORTS_KEY = "nutr612_reports";   // { name: [ {mode,score,total,pct,seconds,date} ] }
+  var NAME_KEY    = "nutr612_name";
+  var ALL = (typeof QUESTIONS !== "undefined") ? QUESTIONS : [];
+  var AR  = (typeof QAR !== "undefined") ? QAR : [];
+  // attach Arabic notes to each question by position
+  if(AR.length===ALL.length){ ALL.forEach(function(q,i){ q.noteAr=AR[i].n; q.whyAr=AR[i].w; }); }
+  var EXAM = ALL.filter(function(q){return q.form==="exam";});
+  var PRACTICE = ALL.filter(function(q){return q.form==="practice";});
+
+  var $ = function(id){return document.getElementById(id);};
+  var startEl=$("start"), quizEl=$("quiz"), resEl=$("results");
+  var quiz=[], idx=0, score=0, graded=false, answers=[], modeLabel="";
+  var startTime=0, student="";
+
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function anchor(t){return String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+  function getReports(){ try{return JSON.parse(localStorage.getItem(REPORTS_KEY)||"{}");}catch(e){return {};} }
+  function setReports(o){ try{localStorage.setItem(REPORTS_KEY,JSON.stringify(o));}catch(e){} }
+
+  // topic dropdown
+  var topics=[];
+  PRACTICE.forEach(function(q){ if(topics.indexOf(q.u)<0) topics.push(q.u); });
+  topics.forEach(function(t){
+    var o=document.createElement("option"); o.value=t;
+    var n=PRACTICE.filter(function(q){return q.u===t;}).length;
+    o.textContent=t+"  ("+n+")"; $("topicSel").appendChild(o);
+  });
+  $("startNote").textContent = "Bank: "+EXAM.length+" exam questions + "+PRACTICE.length+" practice questions. Progress is saved on this device, per student name.";
+
+  // ---- name handling ----
+  function loadName(){
+    var n=""; try{n=localStorage.getItem(NAME_KEY)||"";}catch(e){}
+    if(n){ $("nameInp").value=n; setStudent(n); }
+  }
+  function setStudent(n){
+    student=n.trim();
+    if(student){
+      $("who").classList.remove("hide");
+      $("who").textContent="👋 Welcome, "+student+" · مرحباً بك";
+      try{localStorage.setItem(NAME_KEY,student);}catch(e){}
+      renderMyStats();
+    }
+  }
+  $("saveName").addEventListener("click",function(){ setStudent($("nameInp").value); if(!student){$("nameInp").focus();} });
+  $("nameInp").addEventListener("keydown",function(e){ if(e.key==="Enter"){ setStudent($("nameInp").value); } });
+
+  function renderMyStats(){
+    var box=$("myStats"); if(!student){ box.classList.add("hide"); return; }
+    var reps=getReports()[student]||[];
+    if(!reps.length){ box.classList.remove("hide"); box.innerHTML="📊 No attempts yet, "+esc(student)+". لا توجد محاولات بعد — ابدأ الآن!"; return; }
+    var best=Math.max.apply(null,reps.map(function(r){return r.pct;}));
+    var last=reps[reps.length-1];
+    box.classList.remove("hide");
+    box.innerHTML="📊 <b>"+esc(student)+"</b> · attempts: <b>"+reps.length+"</b> · best: <b>"+best+"%</b> · last: "+last.pct+"% ("+esc(last.mode)+")"
+      +"<br><span style='direction:rtl;display:block'>المحاولات: "+reps.length+" · الأفضل: "+best+"٪</span>";
+  }
+
+  function requireName(){
+    if(!student){
+      var nb=document.querySelector(".namebox"); nb.classList.remove("shake"); void nb.offsetWidth; nb.classList.add("shake");
+      $("nameInp").focus();
+      $("who").classList.remove("hide");
+      $("who").textContent="⚠️ Please write your name first · اكتب اسمك أولاً";
+      return false;
+    }
+    return true;
+  }
+
+  // ---- mode start ----
+  Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){
+    b.addEventListener("click",function(){
+      if(!requireName()) return;
+      var m=b.getAttribute("data-mode");
+      if(m==="exam"){ quiz=EXAM.slice(); modeLabel="Mock Final Exam"; }
+      else if(m==="random"){ quiz=shuffle(PRACTICE).slice(0,Math.min(25,PRACTICE.length)); modeLabel="Random Practice (25)"; }
+      begin();
+    });
+  });
+  $("topicGo").addEventListener("click",function(){
+    if(!requireName()) return;
+    var t=$("topicSel").value; if(!t){ $("topicSel").focus(); return; }
+    quiz=shuffle(PRACTICE.filter(function(q){return q.u===t;}));
+    modeLabel="Topic · "+t; begin();
+  });
+
+  function showStart(){ startEl.classList.remove("hide"); quizEl.classList.add("hide"); resEl.classList.add("hide"); renderMyStats(); window.scrollTo(0,0); }
+
+  function begin(){
+    idx=0;score=0;answers=[];graded=false;startTime=Date.now();
+    startEl.classList.add("hide");resEl.classList.add("hide");quizEl.classList.remove("hide");
+    $("modeLbl").textContent=modeLabel+" · "+student;
+    render(); window.scrollTo(0,0);
+  }
+
+  function render(){
+    var q=quiz[idx]; graded=false;
+    $("pfill").style.width=((idx)/quiz.length*100)+"%";
+    $("count").textContent=(idx+1)+" / "+quiz.length;
+    $("liveScore").textContent="Score: "+score+"/"+idx;
+    $("topicBadge").textContent=q.u;
+    $("qText").textContent=q.q;
+    // Arabic "what is asked" note
+    if(q.noteAr){ $("qNote").style.display=""; $("qNoteTxt").textContent=q.noteAr; }
+    else { $("qNote").style.display="none"; }
+    // word hint
+    $("hintBox").classList.remove("show");
+    if(q.hint){ $("hintBtn").style.display=""; $("hintTxt").textContent=q.hint; }
+    else { $("hintBtn").style.display="none"; }
+    // reset feedback
+    var fb=$("fb"); fb.className="fb"; fb.innerHTML="";
+    // answer area
+    var area=$("answerArea"); area.innerHTML="";
+    if(q.type==="mcq"){
+      var box=document.createElement("div"); box.className="opts";
+      q.opts.forEach(function(opt,i){
+        var b=document.createElement("button"); b.className="opt";
+        b.innerHTML='<span class="k">'+String.fromCharCode(65+i)+'</span><span>'+esc(opt.replace(/^[A-D]\.\s*/,""))+'</span>';
+        b.addEventListener("click",function(){ if(!graded) gradeMCQ(i,box); });
+        box.appendChild(b);
+      });
+      area.appendChild(box);
+    } else if(q.type==="tf"){
+      var tf=document.createElement("div"); tf.className="tf opts";
+      [["True · صح",true],["False · خطأ",false]].forEach(function(p){
+        var b=document.createElement("button"); b.className="opt"; b.textContent=p[0];
+        b.addEventListener("click",function(){ if(!graded) gradeTF(p[1],tf); });
+        tf.appendChild(b);
+      });
+      area.appendChild(tf);
+    } else if(q.type==="fill"){
+      var row=document.createElement("div"); row.className="fillrow";
+      var inp=document.createElement("input"); inp.type="text"; inp.placeholder="Type your answer · اكتب إجابتك…"; inp.id="fillInp";
+      inp.addEventListener("keydown",function(e){ if(e.key==="Enter" && !graded) gradeFill(); });
+      var sub=document.createElement("button"); sub.className="btn"; sub.textContent="Submit · إرسال";
+      sub.addEventListener("click",function(){ if(!graded) gradeFill(); });
+      row.appendChild(inp); row.appendChild(sub); area.appendChild(row);
+      setTimeout(function(){inp.focus();},50);
+    }
+    $("nextBtn").disabled=true; $("nextBtn").textContent="Check / Next →";
+  }
+
+  function showFB(ok,q){
+    var fb=$("fb"); fb.className="fb show "+(ok?"ok":"no");
+    var h=document.createElement("div"); h.className="ttl"; h.textContent=ok?"✅ Correct · إجابة صحيحة":"✳️ Not quite · ليست صحيحة";
+    var p=document.createElement("div"); p.textContent=ok?(q.right||"Correct."):(q.wrong||"");
+    fb.appendChild(h); fb.appendChild(p);
+    if(q.whyAr){
+      var ar=document.createElement("div"); ar.className="arfb";
+      ar.innerHTML='<span class="lab">بالعربي · لماذا</span><br>'+esc(q.whyAr);
+      fb.appendChild(ar);
+    }
+    var a=document.createElement("a"); a.className="rev"; a.href="notes.html#"+anchor(q.u);
+    a.textContent="📖 Review this topic · راجع الموضوع →";
+    fb.appendChild(document.createElement("br")); fb.appendChild(a);
+    graded=true;
+    $("nextBtn").disabled=false;
+    $("nextBtn").textContent=(idx===quiz.length-1)?"See result · النتيجة →":"Next · التالي →";
+    $("liveScore").textContent="Score: "+score+"/"+(idx+1);
+    $("pfill").style.width=((idx+1)/quiz.length*100)+"%";
+  }
+  function gradeMCQ(i,box){
+    var q=quiz[idx]; var ok=(i===q.a);
+    Array.prototype.forEach.call(box.children,function(b,j){
+      b.setAttribute("disabled","");
+      if(j===q.a) b.classList.add("correct");
+      if(j===i && !ok) b.classList.add("wrong");
+    });
+    if(ok) score++; answers.push({u:q.u,ok:ok}); showFB(ok,q);
+  }
+  function gradeTF(val,box){
+    var q=quiz[idx]; var ok=(val===q.a);
+    Array.prototype.forEach.call(box.children,function(b){
+      b.setAttribute("disabled","");
+      var bv=(b.textContent.indexOf("True")===0);
+      if(bv===q.a) b.classList.add("correct");
+      if(bv===val && !ok) b.classList.add("wrong");
+    });
+    if(ok) score++; answers.push({u:q.u,ok:ok}); showFB(ok,q);
+  }
+  function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g," ").replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);});}
+  function gradeFill(){
+    var q=quiz[idx]; var inp=$("fillInp"); var v=norm(inp.value); if(!v){ inp.focus(); return; }
+    var ok=(q.accept||[]).some(function(a){return norm(a)===v;});
+    inp.setAttribute("disabled","");
+    inp.style.borderColor=ok?"var(--green-line)":"var(--pink-line)";
+    inp.style.background=ok?"var(--green-bg)":"var(--pink-bg)";
+    if(ok) score++; answers.push({u:q.u,ok:ok}); showFB(ok,q);
+  }
+
+  $("hintBtn").addEventListener("click",function(){ $("hintBox").classList.toggle("show"); });
+  $("nextBtn").addEventListener("click",function(){
+    if(!graded){ var c=$("quiz"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake"); return; }
+    if(idx<quiz.length-1){ idx++; render(); window.scrollTo(0,0); } else finish();
+  });
+  function quitToMenu(){ if(confirm("Return to the main menu? Progress for this set will be lost.\nالعودة للقائمة؟ سيُفقد تقدّم هذه المجموعة.")){ showStart(); } }
+  $("menuBtn").addEventListener("click",quitToMenu);
+  $("menuBtn2").addEventListener("click",showStart);
+
+  function finish(){
+    quizEl.classList.add("hide"); resEl.classList.remove("hide"); window.scrollTo(0,0);
+    var pct=Math.round(score/quiz.length*100);
+    $("finalScore").textContent=pct+"%";
+    var msg=pct>=85?"Excellent — exam-ready! 🎯":pct>=70?"Good work — review the misses. 💪":pct>=50?"Keep practising — you're getting there.":"Revisit the study notes, then try again. 📖";
+    var msgAr=pct>=85?"ممتاز — جاهز للاختبار!":pct>=70?"عمل جيد — راجِع الأخطاء.":pct>=50?"واصل التدريب، أنت تتحسّن.":"راجِع الملخصات ثم أعِد المحاولة.";
+    $("finalSub").textContent=score+" / "+quiz.length+" correct · "+msg;
+    $("finalSubAr").textContent=score+" من "+quiz.length+" صحيحة · "+msgAr;
+    var by={}; answers.forEach(function(a){ if(!by[a.u]) by[a.u]={n:0,ok:0}; by[a.u].n++; if(a.ok) by[a.u].ok++; });
+    var html='<div class="h">By topic · حسب الموضوع</div>';
+    Object.keys(by).forEach(function(u){ html+='<div class="r"><span>'+esc(u)+'</span><span>'+by[u].ok+"/"+by[u].n+'</span></div>'; });
+    $("breakdown").innerHTML=html;
+    saveReport(pct);
+  }
+  function saveReport(pct){
+    var secs=Math.round((Date.now()-startTime)/1000);
+    var rec={mode:modeLabel,score:score,total:quiz.length,pct:pct,seconds:secs,date:new Date().toISOString()};
+    var reps=getReports(); if(!reps[student]) reps[student]=[]; reps[student].push(rec); setReports(reps);
+    var mins=Math.floor(secs/60), s=secs%60;
+    $("reportNote").textContent="Saved for "+student+" on this device · حُفظ لـ "+student+". Time: "+mins+"m "+s+"s · attempts: "+reps[student].length+".";
+  }
+  $("againBtn").addEventListener("click",showStart);
+  $("clearBtn").addEventListener("click",function(){
+    if(confirm("Clear ALL saved attempts on this device? · مسح كل المحاولات؟")){ setReports({}); $("reportNote").textContent="Report cleared · تم المسح."; }
+  });
+
+  loadName();
+  if(!ALL.length){ $("startNote").textContent="⚠️ Question bank not found. Ensure nutr612.questions.js is in the same folder."; }
+  else if(AR.length!==ALL.length){ $("startNote").textContent="⚠️ Arabic notes file mismatch — ensure nutr612.ar.js matches the bank."; }
+})();
+</script>
+</body>
+</html>
